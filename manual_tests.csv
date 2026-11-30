@@ -1,0 +1,17 @@
+﻿№;Тест;Шаги ;Ожидаемый результат;Фактический результат;Статус
+1;Новый счёт;Открыть счёт и посмотреть баланс.;Баланс 0;;0
+2;Пополнение;Выполнить account.deposit(1000, key).;Баланс 1000;;1000
+3;Пополнение на 1 копейку;Выполнить account.deposit(1, key).;Баланс 1;;1
+4;Частичное снятие;Пополнить счёт на 1000 и выполнить account.withdraw(300, key).;Баланс 700;;700
+5;Снятие почти всего остатка;Пополнить счёт на 1000 и выполнить account.withdraw(999, key).;Баланс 1;;1
+6;Снятие всего остатка;Пополнить счёт на 1000 и выполнить account.withdraw(1000, key).;Баланс 0;;0
+7;Снятие сверх остатка;Пополнить счёт на 1000 и выполнить account.withdraw(1001, key).;ValueError, баланс 1000;;ValueError, 1000
+8;Снятие с пустого счёта;Выполнить account.withdraw(1, key).;ValueError, баланс 0;;ValueError, 0
+9;Снятие без ключа;Пополнить счёт на 1000 и выполнить account.withdraw(300).;PermissionError, баланс 1000;;PermissionError,1000
+10;Снятие с чужим ключом;Пополнить счёт на 1000. Открыть второй счёт командой other, other_key = BankAccount.open(). Выполнить account.withdraw(300, other_key).;PermissionError, баланс 1000;;PermissionError, 1000
+11;Пополнение с неверным ключом;"Выполнить account.deposit(1000, ""wrong-key"").";PermissionError, баланс 0;;PermissionError, 0
+12;Прямое изменение баланса;Пополнить счёт на 1000 и выполнить account.balance = 5000.;AttributeError, баланс 1000;;AttributeError, баланс 1000
+13;Пополнение на ноль;Выполнить account.deposit(0, key).;ValueError, баланс 0;;ValueError, 0
+14;Снятие отрицательной суммы;Пополнить счёт на 1000 и выполнить account.withdraw(-1, key).;ValueError, баланс 1000;;ValueError, 1000
+15;Пополнение на дробную сумму;Выполнить account.deposit(10.5, key).;ValueError, баланс 0;;ValueError,0
+16;Неверный ключ и сумма;"Пополнить счёт на 1000 и выполнить account.withdraw(-100, ""wrong-key"").";PermissionError, баланс 1000;;PermissionError, 1000
